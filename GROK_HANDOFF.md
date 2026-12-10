@@ -5,7 +5,7 @@
 - Compare separately declared observation and provenance references without asserting event truth.
 - Overlap boundary: 4D Map stores mapped evidence; anchors audit signed runtime statements, not physical events.
 - Upstream dependencies to confirm before integration: 4dmap, aziel-anchors, forgereceipts.
-- Starter is based on the visible ChatGPT design discussion and this queue; implementation PDFs were not available. Reconcile every public field, operation, state and acceptance test against the PDFs before freezing v1. Keep source PDFs private until redistribution is approved.
+- See [implementation-rebuilt.pdf](docs/implementation-rebuilt.pdf), rebuilt from the full written directive. It is not the original PDF. Reconcile public fields, states and tests against current upstream interfaces before freezing v1. Keep the specs private unless redistribution is approved.
 - Proposed lowercase slug `azwitness`; recheck private repos, registries and catalog collisions before publishing. Apache-2.0 starter follows nearby repo convention; review attribution and third-party content before release.
 
 ## What runs now
@@ -26,4 +26,4 @@ Verify source independence without doxxing; never store precise identity or loca
 
 ## Release gates
 
-Obtain the PDFs, complete private collision check, approve contracts and threat/privacy review, pass staging and compatibility tests, then request user approval for each production change. Do not merge, release or deploy on the strength of the starter tests.
+Review the reconstructed specs against upstream contracts, complete private collision check, approve contracts and threat/privacy review, pass staging and compatibility tests, then request user approval for each production change. Do not merge, release or deploy on the strength of the starter tests.
