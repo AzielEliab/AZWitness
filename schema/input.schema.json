@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AZWitness review-corroboration v0.1 draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId",
+    "leftSource",
+    "rightSource",
+    "leftOrigin",
+    "rightOrigin",
+    "observation"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "leftSource": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "rightSource": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "leftOrigin": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "rightOrigin": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "observation": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    }
+  }
+}

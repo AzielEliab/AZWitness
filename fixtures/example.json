@@ -1,0 +1,8 @@
+{
+  "eventId": "event-1",
+  "leftSource": "ref-a",
+  "rightSource": "ref-b",
+  "leftOrigin": "origin-a",
+  "rightOrigin": "origin-b",
+  "observation": "direct"
+}
