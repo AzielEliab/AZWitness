@@ -494,16 +494,16 @@ test("GET /sigil.png returns the canonical rose bytes and does not increment", a
   assert.equal(after.downloads, before.downloads);
 });
 
-test("wrangler names this worker and keeps a zero KV placeholder", () => {
+test("wrangler names this worker and binds the live AZWITNESS_DOWNLOADS namespace", () => {
   const toml = readFileSync(WRANGLER, "utf8");
   assert.match(toml, /^name = "azwitness-download-tracker"$/m);
   assert.match(toml, /^workers_dev = true$/m);
   assert.match(toml, /^account_id = "ac575a9b822bea2bed97d0ab73aed238"$/m);
   assert.match(toml, /"\/sigil\.png"/);
-  assert.match(toml, /^id = "00000000000000000000000000000000"$/m);
+  assert.match(toml, /^id = "7a21d63b23a046a693ff6bf8bf95fc74"$/m);
   assert.equal(toml.includes("AZWITNESS_DOWNLOADS"), true);
   const ids = [...toml.matchAll(/^id = "([0-9a-f]{32})"$/gm)].map((match) => match[1]);
-  assert.deepEqual(ids, ["00000000000000000000000000000000"]);
+  assert.deepEqual(ids, ["7a21d63b23a046a693ff6bf8bf95fc74"]);
 });
 
 test("packs a reproducible tree whose package version is 0.1.0", () => {
