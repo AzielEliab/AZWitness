@@ -4,13 +4,13 @@ compatibility_date = "2026-12-17"
 workers_dev = true
 account_id = "ac575a9b822bea2bed97d0ab73aed238"
 
-# Placeholder id. Before deploy, create a NEW KV namespace titled
-# AZWITNESS_DOWNLOADS and replace this id. Do not reuse another product's
-# namespace id. Local `wrangler dev` simulates DOWNLOADS and does not need
-# the live id. This repository does not deploy the Worker.
+# Live id for the KV namespace titled AZWITNESS_DOWNLOADS.
+# Do not reuse another product's namespace id. Local `wrangler dev`
+# simulates DOWNLOADS and does not need the live id. This repository
+# does not deploy the Worker.
 [[kv_namespaces]]
 binding = "DOWNLOADS"
-id = "00000000000000000000000000000000"
+id = "7a21d63b23a046a693ff6bf8bf95fc74"
 
 [assets]
 directory = "./public"

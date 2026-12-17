@@ -2,7 +2,7 @@
 
 Worker name: `azwitness-download-tracker`.
 
-This source is the landing and counted download. It is not deployed by tests or by a pull request. A deploy happens only after an explicit operator OK, and only after a new `AZWITNESS_DOWNLOADS` KV namespace replaces the placeholder id. Cap-7 ≠ ICANN. Paid sat HELD. Remain-OFF.
+This source is the landing and counted download. It is not deployed by tests or by a pull request. A deploy happens only after an explicit operator OK. The `AZWITNESS_DOWNLOADS` KV namespace id is the live namespace. Cap-7 ≠ ICANN. Paid sat HELD. Remain-OFF.
 
 Expected route after that deploy: `https://azwitness-download-tracker.vibelock.workers.dev/`
 
@@ -10,7 +10,7 @@ Expected route after that deploy: `https://azwitness-download-tracker.vibelock.w
 
 ## Count
 
-KV binding `DOWNLOADS`. Create a new namespace titled `AZWITNESS_DOWNLOADS` and replace the placeholder id in `wrangler.toml` before deploy. The checked-in id is `00000000000000000000000000000000`. Do not reuse another product's namespace.
+KV binding `DOWNLOADS`. The namespace titled `AZWITNESS_DOWNLOADS` is bound in `wrangler.toml` as `7a21d63b23a046a693ff6bf8bf95fc74`. Do not reuse another product's namespace.
 
 Key layout: `azwitness|owner|repo|branch|fork`.
 
