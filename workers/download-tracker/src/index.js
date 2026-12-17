@@ -317,6 +317,22 @@ async function serveAsset(request, env, asset, { head = false } = {}) {
   return new Response(assetRes.body, { status: 200, headers });
 }
 
+async function serveSigil(request, env) {
+  const headers = {
+    "Content-Type": "image/png",
+    "Cache-Control": "public, max-age=86400",
+    "X-Aziel-Sigil": "Everblooming",
+    ...corsHeaders(),
+  };
+  if (!env.ASSETS || typeof env.ASSETS.fetch !== "function") {
+    return json({ error: "sigil unavailable" }, 404);
+  }
+  const assetUrl = new URL("/sigil.png", request.url);
+  const assetRes = await env.ASSETS.fetch(new Request(assetUrl, { method: "GET" }));
+  if (!assetRes.ok) return json({ error: "sigil unavailable" }, 404);
+  return new Response(assetRes.body, { status: 200, headers });
+}
+
 function resolveAsset(url, dims) {
   if (dims.asset) return knownAsset(dims.asset);
   if (url.pathname.startsWith("/download/")) {
@@ -331,6 +347,10 @@ export async function handleRequest(request, env) {
   const url = new URL(request.url);
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders() });
+  }
+
+  if (url.pathname === "/sigil.png" && request.method === "GET") {
+    return serveSigil(request, env);
   }
 
   const seo = handleSeoRoutes(request, url);

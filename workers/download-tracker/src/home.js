@@ -5,8 +5,6 @@
  * The Worker source is not a deploy.
  */
 
-import { sigilStampHtml } from "./sigil.js";
-
 export const VERSION = "0.1.0";
 export const AUTHOR = "Aziel Eliab";
 export const PRODUCT = "AZWitness";
@@ -140,8 +138,8 @@ function css() {
     h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
     h3 { font-size: 1rem; margin: 0 0 0.35rem; }
     .lede { color: ${d.muted}; font-size: 1.1rem; line-height: 1.45; }
-    .brand { display: flex; align-items: center; gap: 0.8rem; }
-    .sigil { width: 4.5rem; height: 4.5rem; flex: none; }
+    .brand { display: flex; align-items: center; }
+    .brandmark { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; box-shadow: 0 0 0 1px #d4af3733; }
     .dl { display: inline-block; margin: 1rem 0; padding: 0.75rem 1.2rem; background: ${d.btnBg}; color: ${d.btnInk}; text-decoration: none; border-radius: 0.4rem; font-weight: 700; }
     .section { margin-top: 2rem; padding: 1rem 1.1rem; background: ${d.card}; border: 1px solid ${d.line}; border-radius: 0.6rem; }
     .quiet, .os { color: ${d.muted}; }
@@ -186,6 +184,7 @@ export function citePayload() {
     forks: "always allowed",
     one_line: DESCRIPTION,
     asset: DEFAULT_ASSET,
+    sigil: HOST + "/sigil.png",
     how_to_cite: HOW_TO_CITE,
     zenodo_status: "no_doi_invented",
     asserts_event_truth: false,
@@ -207,7 +206,7 @@ export function citePayload() {
 }
 
 function sitemapXml() {
-  const paths = ["/", "/about", "/download", "/stats", "/install.sh", "/v1/skill", "/v1/health", "/openapi.json", "/mcp", "/cite.json", "/llms.txt"];
+  const paths = ["/", "/about", "/download", "/stats", "/install.sh", "/sigil.png", "/v1/skill", "/v1/health", "/openapi.json", "/mcp", "/cite.json", "/llms.txt"];
   const urls = paths.map((p) => `  <url><loc>${HOST}${p === "/" ? "/" : p}</loc></url>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -242,6 +241,7 @@ Skill: ${HOST}/v1/skill
 MCP: ${HOST}/mcp
 Catalog: ${CATALOG}
 Cite: ${HOST}/cite.json
+Sigil: ${HOST}/sigil.png
 Local: npm test && npm run preview -- fixtures/example.json
 Counts: project|owner|repo|branch|fork. /v1 and /mcp do not increment.
 Preview: advisory. It does not assert event truth.
@@ -366,7 +366,7 @@ export function renderHome(stats) {
 <meta name="theme-color" content="${THEME.dark.bg}" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="${THEME.light.bg}" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="${HOST}/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/sigil.png" type="image/png">
 <style>${css()}</style>
 </head>
 <body>
@@ -374,8 +374,7 @@ export function renderHome(stats) {
   <div class="wrap">
     <header class="hero">
       <div class="brand">
-        ${sigilStampHtml()}
-        <p class="quiet">Everblooming sigil. Rose-star brand mark. Visual mark only.</p>
+        <img class="brandmark" src="/sigil.png" width="40" height="40" alt="Rose-star — Aziel Eliab" decoding="async">
       </div>
       <h1>AZWitness</h1>
       <p class="lede">${escapeHtml(DESCRIPTION)}</p>

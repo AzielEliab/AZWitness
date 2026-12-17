@@ -15,7 +15,7 @@ id = "00000000000000000000000000000000"
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/", "/about", "/download", "/download/*", "/stats", "/event", "/go", "/count", "/install.sh", "/v1", "/v1/*", "/openapi.json", "/mcp", "/mcp/", "/cite.json", "/sitemap.xml", "/robots.txt", "/llms.txt", "/ai.txt"]
+run_worker_first = ["/", "/about", "/download", "/download/*", "/stats", "/event", "/go", "/count", "/install.sh", "/sigil.png", "/v1", "/v1/*", "/openapi.json", "/mcp", "/mcp/", "/cite.json", "/sitemap.xml", "/robots.txt", "/llms.txt", "/ai.txt"]
 
 [vars]
 AZIEL_RUNTIME_ORIGIN = "https://aziel-runtime.vibelock.workers.dev"

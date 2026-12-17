@@ -14,7 +14,9 @@ import { RUNTIME_TEXT } from "../workers/download-tracker/src/runtime.js";
 import { packArchive } from "../workers/download-tracker/scripts/pack-archive.mjs";
 
 const ARCHIVE = new URL("../workers/download-tracker/public/azwitness-0.1.0.tar.gz", import.meta.url);
+const SIGIL = new URL("../workers/download-tracker/public/sigil.png", import.meta.url);
 const WRANGLER = new URL("../workers/download-tracker/wrangler.toml", import.meta.url);
+const CANONICAL_SIGIL_SHA256 = "af095e8b0916a7262860a53619c7110f25539988806775b1c7bff8df7b0ee848";
 
 const STATS_KEYS = [
   "project", "total", "views", "downloads",
@@ -48,6 +50,13 @@ function diskAssets() {
     async fetch(request) {
       const url = new URL(request.url);
       const name = decodeURIComponent(url.pathname.replace(/^\//, ""));
+      if (name === "sigil.png") {
+        const buf = readFileSync(SIGIL);
+        return new Response(buf, {
+          status: 200,
+          headers: { "content-type": "image/png", "content-length": String(buf.byteLength) },
+        });
+      }
       if (name.includes("..") || name !== "azwitness-0.1.0.tar.gz") {
         return new Response("missing", { status: 404 });
       }
@@ -334,10 +343,12 @@ test("records forks, stamps the sigil, and does not increment on /v1 or /mcp", a
   assert.equal(home.response.status, 200);
   const html = await home.response.text();
   assert.match(html, /<h1>AZWitness<\/h1>/);
-  assert.match(html, /id="everblooming-sigil"/);
-  assert.match(html, /Everblooming sigil/);
-  assert.match(html, /Rose-star brand mark/);
-  assert.match(html, /Visual mark only/);
+  assert.match(html, /class="brandmark" src="\/sigil\.png"/);
+  assert.match(html, /alt="Rose-star — Aziel Eliab"/);
+  assert.doesNotMatch(html, /Everblooming/i);
+  assert.doesNotMatch(html, /Rose-star brand mark/);
+  assert.doesNotMatch(html, /Visual mark only/);
+  assert.doesNotMatch(html, /<svg/i);
   assert.match(html, /id="launch-parts"/);
   assert.match(html, /#azwitness-review-corroboration/);
   assert.match(html, /#azwitness-observation/);
@@ -364,6 +375,8 @@ test("records forks, stamps the sigil, and does not increment on /v1 or /mcp", a
   assert.equal(about.response.status, 200);
   const aboutHtml = await about.response.text();
   assert.match(aboutHtml, /id="about-aziel"/);
+  assert.match(aboutHtml, /class="brandmark" src="\/sigil\.png"/);
+  assert.doesNotMatch(aboutHtml, /Everblooming/i);
   const viewsAfter = await counts(env);
   assert.equal(viewsAfter.views, 1);
   assert.equal(viewsAfter.downloads, 0);
@@ -461,11 +474,32 @@ test("records forks, stamps the sigil, and does not increment on /v1 or /mcp", a
   assert.equal(stats.summed, 2);
 });
 
+test("GET /sigil.png returns the canonical rose bytes and does not increment", async () => {
+  const env = makeEnv();
+  const before = await counts(env);
+  const res = await call("/sigil.png", {}, env);
+  assert.equal(res.response.status, 200);
+  assert.equal(res.response.headers.get("content-type"), "image/png");
+  assert.equal(res.response.headers.get("x-aziel-sigil"), "Everblooming");
+  const bytes = Buffer.from(await res.response.arrayBuffer());
+  const file = readFileSync(SIGIL);
+  assert.equal(bytes.length, file.length);
+  assert.equal(bytes[0], 0x89);
+  assert.equal(bytes[1], 0x50);
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  assert.equal(digest, createHash("sha256").update(file).digest("hex"));
+  assert.equal(digest, CANONICAL_SIGIL_SHA256);
+  const after = await counts(env);
+  assert.equal(after.views, before.views);
+  assert.equal(after.downloads, before.downloads);
+});
+
 test("wrangler names this worker and keeps a zero KV placeholder", () => {
   const toml = readFileSync(WRANGLER, "utf8");
   assert.match(toml, /^name = "azwitness-download-tracker"$/m);
   assert.match(toml, /^workers_dev = true$/m);
   assert.match(toml, /^account_id = "ac575a9b822bea2bed97d0ab73aed238"$/m);
+  assert.match(toml, /"\/sigil\.png"/);
   assert.match(toml, /^id = "00000000000000000000000000000000"$/m);
   assert.equal(toml.includes("AZWITNESS_DOWNLOADS"), true);
   const ids = [...toml.matchAll(/^id = "([0-9a-f]{32})"$/gm)].map((match) => match[1]);

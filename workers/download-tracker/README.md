@@ -20,7 +20,7 @@ Human/bot display uses strategy (b): `views_bot = views - views_human` and the s
 
 `/v1`, `/mcp`, and `/v1/mesh/*` do not increment. GET never enables mesh. FragGate stays the executable door: `/v1/fraggate/*` and `/v1/mesh/*` proxy to aziel-runtime. This Worker does not run `review-corroboration` and it does not assert event truth.
 
-The page stamps the everblooming sigil (rose-star brand mark) as a visual mark only. Hashtag parts are specific to AZWitness. The About Aziel section is published work. Public identity is Aziel Eliab only.
+The page stamps `/sigil.png` as a visual mark only. No word label is shown beside it. Hashtag parts are specific to AZWitness. The About Aziel section is published work. Public identity is Aziel Eliab only.
 
 ## Local
 
